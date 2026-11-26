@@ -85,6 +85,10 @@
     add("msg user", text); input.value = ""; send.disabled = true
     let bubble = null
     const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId, message: text }) })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      add("msg bot", body.error ?? "Something went wrong. Please try again."); send.disabled = false; return
+    }
     const reader = res.body.getReader(), decoder = new TextDecoder(); let buf = ""
     while (true) {
       const { value, done } = await reader.read(); if (done) break

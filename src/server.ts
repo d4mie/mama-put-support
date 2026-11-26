@@ -7,6 +7,7 @@ import type OpenAI from "openai"
 import { config, explainError } from "./bridge.ts"
 import { runAgent } from "./agent.ts"
 import { loadFaq, faqStats } from "./faq.ts"
+import { limits, clientIp, checkAndCount } from "./limits.ts"
 
 type Message = OpenAI.Chat.Completions.ChatCompletionMessageParam
 const sessions = new Map<string, Message[]>()
@@ -39,8 +40,18 @@ const server = createServer(async (req, res) => {
         res.writeHead(400, { "Content-Type": "application/json" })
         return res.end(JSON.stringify({ error: "Say something first." }))
       }
+      const reply = (status: number, error: string) => {
+        res.writeHead(status, { "Content-Type": "application/json" })
+        return res.end(JSON.stringify({ error }))
+      }
       const sessionId = typeof given === "string" && sessions.has(given) ? given : randomUUID()
       const history = sessions.get(sessionId) ?? []
+      if (history.filter((m) => m.role === "user").length >= limits.messagesPerSession) {
+        return reply(429, "This conversation has reached its message limit for the demo. Refresh the page to start a new one.")
+      }
+      const blocked = checkAndCount(clientIp(req))
+      if (blocked) return reply(429, blocked)
+      if (!sessions.has(sessionId) && sessions.size >= limits.maxSessions) sessions.delete(sessions.keys().next().value!)
       sessions.set(sessionId, history)
       history.push({ role: "user", content: text })
 

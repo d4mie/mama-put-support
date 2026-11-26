@@ -2,6 +2,7 @@
 // send the results back, and repeat until it answers in words.
 import type OpenAI from "openai"
 import { bridge, config, costOf } from "./bridge.ts"
+import { limits } from "./limits.ts"
 import { toolDefinitions, runTool } from "./tools.ts"
 
 type Message = OpenAI.Chat.Completions.ChatCompletionMessageParam
@@ -34,6 +35,7 @@ export async function* runAgent(messages: Message[], sessionId: string): AsyncGe
       messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
       tools: toolDefinitions,
       stream: true,
+      max_tokens: limits.maxOutputTokens,
       stream_options: { include_usage: true },
       // One cache key per conversation: the system prompt and tools are read at the cached rate.
       prompt_cache_key: `mama-put-${sessionId}`,

@@ -79,6 +79,10 @@ The Bridge key lives only in `src/bridge.ts` on the server. The browser never se
 - **Naira cost per reply** read from the `wekoya.cost` field Bridge adds to every response, shown in the UI and the transcript.
 - **Model choice by config**: switching models is one line in `.env`. I tried `gemini-2.5-flash-lite`, `deepseek-v4-flash` and `gpt-oss-120b` on the same script; `gpt-oss-120b` called the right tools every time, at about ₦0.15 a turn, so it is the default.
 
+## Public demo limits
+
+The live demo spends real (small) money on every message, so it is capped. All limits are environment variables with these defaults: `RATE_LIMIT_PER_IP_PER_HOUR=12`, `DAILY_MESSAGE_CAP=150` (all visitors, per UTC day), `MAX_MESSAGES_PER_SESSION=10`, `MAX_OUTPUT_TOKENS=400`. See `src/limits.ts`.
+
 ## Cost
 
 A full 4-turn scripted run (5 tool calls, embeddings included) costs under ₦1 on `gpt-oss-120b`. See `proof/transcript.md`.
@@ -96,6 +100,7 @@ A full 4-turn scripted run (5 tool calls, embeddings included) costs under ₦1 
 
 ```
 src/bridge.ts   Bridge client, config, cost and error helpers
+src/limits.ts   rate and daily caps for the public demo
 src/agent.ts    system prompt and the streaming tool-calling loop
 src/tools.ts    tool schemas and business logic
 src/faq.ts      embeddings search over data/faq.md
