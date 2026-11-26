@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mama Put Express · Support</title>
+<style>
+  :root { --bg:#f6f3ee; --card:#fff; --ink:#1c1a17; --muted:#6f6a62; --line:#e7e1d8; --brand:#0f7b4b; --brand-ink:#fff; --accent:#f2a516; --tool:#f1f6f3; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1080px; margin:0 auto; padding:24px; display:grid; grid-template-columns: 1fr 320px; gap:20px; height:100vh; }
+  .chat { background:var(--card); border:1px solid var(--line); border-radius:18px; display:flex; flex-direction:column; overflow:hidden; min-height:0 }
+  header { display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line); }
+  .logo { width:40px; height:40px; border-radius:12px; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; }
+  header h1 { font-size:16px; margin:0 } header p { margin:0; color:var(--muted); font-size:13px }
+  .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; display:inline-block; margin-right:6px }
+  #log { flex:1; overflow:auto; padding:20px; display:flex; flex-direction:column; gap:12px; min-height:0 }
+  .msg { max-width:78%; padding:10px 14px; border-radius:16px; white-space:pre-wrap; }
+  .user { align-self:flex-end; background:var(--brand); color:var(--brand-ink); border-bottom-right-radius:4px }
+  .bot { align-self:flex-start; background:#f3efe8; border-bottom-left-radius:4px }
+  .tool { align-self:flex-start; font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--tool); border:1px dashed #b9d6c6; color:#27543d; padding:6px 10px; border-radius:10px; max-width:90% }
+  .meta { align-self:flex-start; font-size:11px; color:var(--muted); margin-top:-6px }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 12px }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer }
+  .chip:hover { border-color:var(--brand); color:var(--brand) }
+  form { display:flex; gap:10px; padding:14px 16px; border-top:1px solid var(--line) }
+  input { flex:1; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font:inherit; outline:none }
+  input:focus { border-color:var(--brand) }
+  button { background:var(--brand); color:#fff; border:0; border-radius:12px; padding:0 18px; font:inherit; font-weight:600; cursor:pointer }
+  button:disabled { opacity:.5 }
+  aside { display:flex; flex-direction:column; gap:14px; overflow:auto }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px }
+  .stat { display:flex; justify-content:space-between; padding:4px 0; font-size:14px } .stat b { font-variant-numeric: tabular-nums }
+  .orders td { padding:3px 0; font-size:13px } .orders code { background:#f3efe8; padding:1px 5px; border-radius:6px }
+  .badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px; background:#fff4dc; color:#8a5a00 }
+  @media (max-width: 860px) { .wrap { grid-template-columns:1fr; height:auto } .chat { height:80vh } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="chat">
+    <header>
+      <div class="logo">MP</div>
+      <div><h1>Mama Put Express · Support</h1><p><span class="dot"></span>Ada is online · English, Pidgin, Yoruba</p></div>
+    </header>
+    <div id="log"><div class="msg bot">Hello! I'm Ada from Mama Put Express 👋 Ask me about an order, a refund, or anything about delivery in Lagos.</div></div>
+    <div class="chips" id="chips">
+      <span class="chip">Where is my order MP-1042? Phone ends 4471</span>
+      <span class="chip">My amala order MP-1043 came without the assorted meat. Phone na 9082</span>
+      <span class="chip">Una dey deliver go Ikoyi? How much?</span>
+      <span class="chip">Can I pay cash on delivery?</span>
+    </div>
+    <form id="form"><input id="input" placeholder="Type a message…" autocomplete="off" /><button id="send">Send</button></form>
+  </section>
+  <aside>
+    <div class="panel">
+      <h2>Behind the scenes</h2>
+      <div class="stat"><span>Chat model</span><b id="model">…</b></div>
+      <div class="stat"><span>FAQ search</span><b id="embed">…</b></div>
+      <div class="stat"><span>Tool calls</span><b id="calls">0</b></div>
+      <div class="stat"><span>Last reply</span><b id="last">–</b></div>
+      <div class="stat"><span>Spent this chat</span><b id="spent">₦0.00</b></div>
+    </div>
+    <div class="panel">
+      <h2>Test orders</h2>
+      <table class="orders">
+        <tr><td><code>MP-1042</code> · 4471</td><td><span class="badge">on the way</span></td></tr>
+        <tr><td><code>MP-1043</code> · 9082</td><td><span class="badge">delivered</span></td></tr>
+        <tr><td><code>MP-1044</code> · 3310</td><td><span class="badge">preparing</span></td></tr>
+        <tr><td><code>MP-1039</code> · 1205</td><td><span class="badge">3 days ago</span></td></tr>
+      </table>
+    </div>
+    <div class="panel" style="font-size:13px;color:var(--muted)">Built on <b>Bridge by Wekoya</b>: streaming chat with tool calling, and embeddings for help-centre search. The key stays on the server; costs are in naira.</div>
+  </aside>
+</div>
+<script>
+  const log = document.getElementById("log"), form = document.getElementById("form"), input = document.getElementById("input"), send = document.getElementById("send")
+  let sessionId = null, spent = 0, calls = 0
+  fetch("/api/info").then(r => r.json()).then(i => { model.textContent = i.model; embed.textContent = i.embedModel })
+  const add = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d }
+  const label = { get_order_status: "Looking up order", request_refund: "Requesting refund", search_faq: "Searching help centre" }
+
+  async function ask(text) {
+    add("msg user", text); input.value = ""; send.disabled = true
+    let bubble = null
+    const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId, message: text }) })
+    const reader = res.body.getReader(), decoder = new TextDecoder(); let buf = ""
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break
+      buf += decoder.decode(value, { stream: true })
+      const lines = buf.split("\n"); buf = lines.pop()
+      for (const line of lines) {
+        if (!line.trim()) continue
+        const e = JSON.parse(line)
+        if (e.type === "session") sessionId = e.sessionId
+        if (e.type === "text") { bubble ??= add("msg bot", ""); bubble.textContent += e.delta; log.scrollTop = log.scrollHeight }
+        if (e.type === "tool_call") { bubble = null; calls++; document.getElementById("calls").textContent = calls; add("tool", `🔧 ${label[e.name] ?? e.name} · ${e.args}`) }
+        if (e.type === "tool_result") { const r = e.result; const s = r.error ? `✗ ${r.error}` : r.approved === true ? `✓ refund ${r.refund_id} · ${r.amount}` : r.status ? `✓ ${r.order_id}: ${r.status.replaceAll("_"," ")}` : r.results ? `✓ ${r.results.length} help articles (${r.method})` : r.approved === false ? `✗ policy: ${r.policy}` : "✓ done"; add("tool", s) }
+        if (e.type === "done") { spent += e.cost; document.getElementById("spent").textContent = `₦${spent.toFixed(2)}`; document.getElementById("last").textContent = `₦${e.cost.toFixed(2)}`; add("meta", `${e.model} · ${e.inputTokens} in / ${e.outputTokens} out tokens · ₦${e.cost.toFixed(2)}`) }
+        if (e.type === "error") add("msg bot", e.message)
+      }
+    }
+    send.disabled = false; input.focus()
+  }
+  form.addEventListener("submit", e => { e.preventDefault(); const t = input.value.trim(); if (t) ask(t) })
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => ask(c.textContent)))
+</script>
+</body>
+</html>

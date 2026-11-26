@@ -1,0 +1,61 @@
+[
+  {
+    "id": "MP-1042",
+    "customer": "Chiamaka",
+    "phoneLast4": "4471",
+    "area": "Yaba",
+    "items": [
+      { "name": "Party jollof rice", "qty": 2, "price": 2500 },
+      { "name": "Fried plantain (dodo)", "qty": 1, "price": 800 },
+      { "name": "Zobo, 50cl", "qty": 1, "price": 700 }
+    ],
+    "deliveryFee": 1000,
+    "status": "out_for_delivery",
+    "rider": "Tunde",
+    "placedMinutesAgo": 38,
+    "etaMinutes": 12
+  },
+  {
+    "id": "MP-1043",
+    "customer": "Emeka",
+    "phoneLast4": "9082",
+    "area": "Surulere",
+    "items": [
+      { "name": "Amala and ewedu with gbegiri", "qty": 1, "price": 3800 },
+      { "name": "Assorted meat", "qty": 1, "price": 1500 },
+      { "name": "Chapman, 50cl", "qty": 1, "price": 900 }
+    ],
+    "deliveryFee": 1200,
+    "status": "delivered",
+    "rider": "Bisi",
+    "placedMinutesAgo": 95,
+    "deliveredMinutesAgo": 40
+  },
+  {
+    "id": "MP-1044",
+    "customer": "Aisha",
+    "phoneLast4": "3310",
+    "area": "Lekki Phase 1",
+    "items": [
+      { "name": "Suya platter (beef and chicken)", "qty": 1, "price": 9200 }
+    ],
+    "deliveryFee": 2000,
+    "status": "preparing",
+    "placedMinutesAgo": 9,
+    "etaMinutes": 45
+  },
+  {
+    "id": "MP-1039",
+    "customer": "Femi",
+    "phoneLast4": "1205",
+    "area": "Ikeja GRA",
+    "items": [
+      { "name": "Ofada rice and ayamase", "qty": 1, "price": 4500 }
+    ],
+    "deliveryFee": 1500,
+    "status": "delivered",
+    "rider": "Kunle",
+    "placedMinutesAgo": 4380,
+    "deliveredMinutesAgo": 4320
+  }
+]
