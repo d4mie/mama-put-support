@@ -13,6 +13,8 @@ Replies stream into a small web chat. A side panel shows every tool call, the mo
 
 ![The chat UI](proof/ui-screenshot.png)
 
+**Demo video:** [1 minute 43 seconds on Google Drive](https://drive.google.com/file/d/1s5w97xGTbpx0nIj2uXFYbCW9y7R-NYBB/view?usp=sharing) (anyone with the link can view).
+
 ## Why this project
 
 This is the kind of feature a Bridge customer asks a forward deployed engineer for in their first week: "put an assistant in our app that can actually look things up and do things, and that our customers can talk to the way they talk". Customer support for a Nigerian SME is a very common first AI feature. It shows the pieces that matter in production: tool calling against real business logic, retrieval over the company's own docs, streaming so it feels fast, guardrails on what the model can do, and cost visibility in naira.
